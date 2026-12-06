@@ -1,0 +1,24 @@
+.flow-list{list-style:none;margin:14px 0 16px;padding:0;display:grid;gap:0}
+.flow-step{display:grid;grid-template-columns:36px 1fr;gap:11px;align-items:center;position:relative;min-height:48px;font:inherit}
+.flow-step:not(:last-child)::after{content:"";position:absolute;left:17px;top:34px;bottom:-14px;width:2px;background:#e7e3da}
+.flow-step.done::after{background:#9fc8a7}
+.flow-icon{z-index:1;width:34px;height:34px;border-radius:12px;background:#f0eee9;color:#5e594e;display:grid;place-items:center;font-size:19px;font-weight:750}
+.flow-step.current .flow-icon{background:#ffe260;color:#292115}
+.flow-step.done .flow-icon{background:#e0f1e3;color:#266438}
+.flow-step.pending strong{color:#665f54;font-weight:500}
+.flow-step strong{display:block;font-size:14px}.flow-step small{display:block;color:#635c51;font-size:12px;line-height:1.35;margin:2px 0 5px}
+.flow-pick{display:block;text-align:left;appearance:none;width:100%;min-height:44px;margin:0;padding:7px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.flow-pick[aria-pressed=true]{background:#fff4c4}
+.flow-pick:focus-visible{outline:2px solid #765900;outline-offset:2px}
+.flow-detail{touch-action:pan-y pinch-zoom;background:#f4f1e8;border-radius:16px;padding:12px 14px;margin-bottom:16px;min-height:100px}
+.flow-detail small,.flow-detail strong{display:block}.flow-detail small{color:#655c45;font-size:12px}.flow-detail strong{margin:3px 0}.flow-detail p{margin:3px 0 0;font-size:14px}
+.flow-icon svg,.order-summary-icon svg,.order-tracker .active__face svg{display:block;width:21px;height:21px}
+.flow-step.current .flow-icon{box-shadow:0 0 0 3px #fff5cc}
+@media(prefers-reduced-motion:no-preference){
+ .flow-step.current .flow-icon svg{animation:flow-icon-pop .36s cubic-bezier(.22,.8,.36,1.28) both}
+ .flow-step.current:not(:last-child) .flow-pick{position:relative;overflow:hidden}
+ .flow-step.current:not(:last-child) .flow-pick::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 29%,#fff7d6a6 50%,transparent 71%);transform:translateX(-100%);animation:flow-shimmer 1.85s ease-in-out .36s infinite}
+ @keyframes flow-icon-pop{from{opacity:.3;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+ @keyframes flow-shimmer{0%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+}
+@media(prefers-reduced-motion:no-preference){.flow-pick{transition:background .17s ease,transform .17s ease}.flow-pick:active{transform:scale(.98)}}
