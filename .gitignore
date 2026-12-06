@@ -1,0 +1,52 @@
+# справочные материалы и черновики: лежат рядом, но в репозиторий не идут
+_ref/
+prototypes/porter/front.html
+prototypes/porter/ref-trainporter-fare.html
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# node
+node_modules/
+.next/
+out/
+coverage/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# data / artifacts
+*.log
+*.sqlite3
+data/raw/
+data/interim/
+
+# Local preview data and credentials
+.local-platform/
+.local-orders.json*
+.npm-cache/
+LOCAL-TEST-ACCOUNTS.md
+.vercel/
+backups/
+!.env.cloudflare.example

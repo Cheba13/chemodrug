@@ -1,0 +1,43 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      DATABASE_URL: postgresql://chemodrug:${POSTGRES_PASSWORD}@db:5432/chemodrug
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal, web]
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chemodrug
+      POSTGRES_DB: chemodrug
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a strong database password}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U chemodrug -d chemodrug']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set the public domain}
+    ports: ['80:80', '443:443']
+    volumes: ['./Caddyfile:/etc/caddy/Caddyfile:ro', 'caddy-data:/data', 'caddy-config:/config']
+    networks: [web]
+volumes:
+  postgres-data:
+  caddy-data:
+  caddy-config:
+networks:
+  internal:
+    internal: true
+  web:

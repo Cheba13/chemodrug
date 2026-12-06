@@ -1,0 +1,75 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: chemodrug
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set the Postgres bootstrap password}
+      CHEMODRUG_MIGRATION_PASSWORD: ${POSTGRES_MIGRATION_PASSWORD:?Set the migration password}
+      CHEMODRUG_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set the application password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/10-chemodrug.sql:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, chemodrug]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    networks: [database]
+
+  migrate:
+    build: .
+    command: [node, scripts/migrate.js]
+    environment:
+      DATABASE_URL: postgresql://chemodrug_migrate:${POSTGRES_MIGRATION_PASSWORD}@db:5432/chemodrug
+      BETTER_AUTH_URL: https://${SITE_DOMAIN:?Set your public hostname}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set a random auth secret}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [database]
+
+  app:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      DATABASE_URL: postgresql://chemodrug_app:${POSTGRES_APP_PASSWORD}@db:5432/chemodrug
+      BETTER_AUTH_URL: https://${SITE_DOMAIN:?Set your public hostname}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set a random auth secret}
+      CLOUDFLARE_TUNNEL: 'true'
+      CLOUDFLARE_ACCESS_TEAM: ${CLOUDFLARE_ACCESS_TEAM:?Set your Access team name}
+      CLOUDFLARE_ACCESS_AUD: ${CLOUDFLARE_ACCESS_AUD:?Set your Access application audience}
+      SERVICE_ENABLED: ${SERVICE_ENABLED:-false}
+      LEGAL_DOCUMENTS_READY: ${LEGAL_DOCUMENTS_READY:-false}
+      RU_DATA_READY: ${RU_DATA_READY:-false}
+      PAYMENTS_KEY: ${PAYMENTS_KEY:-}
+      PAYMENTS_TRUST_IPS: 'true'
+      ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
+      YANDEX_CLIENT_ID: ${YANDEX_CLIENT_ID:-}
+      YANDEX_CLIENT_SECRET: ${YANDEX_CLIENT_SECRET:-}
+      VK_CLIENT_ID: ${VK_CLIENT_ID:-}
+      VK_CLIENT_SECRET: ${VK_CLIENT_SECRET:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [database, edge]
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.0@sha256:b94b96edf2c9c4360f8879c8580cfaa99077f19c849ec595ca2f711b27d4f344
+    command: [tunnel, --no-autoupdate, run]
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set the named tunnel token}
+    depends_on: [app]
+    networks: [edge]
+
+volumes:
+  postgres-data:
+
+networks:
+  database:
+    internal: true
+  edge:
