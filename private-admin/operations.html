@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чемодруг · рабочий кабинет</title><link rel="stylesheet" href="/order-flow.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f0ee;color:#231f19;font:16px/1.45 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:22px 15px}header,article,form,.pane{padding:17px;background:white;border-radius:20px;margin-bottom:12px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit}h1{margin:8px 0;font-size:32px;letter-spacing:-.045em}h2{margin:0 0 10px}p{margin:7px 0}.muted{color:#645d51}label{display:block;font-weight:650;margin-top:8px}input,button{font:inherit;min-height:44px;padding:9px 12px;border-radius:12px}input{width:100%;border:1px solid #c9c2b7}button{border:0;background:#fce000;font-weight:700;cursor:pointer;margin-top:8px}button.secondary{background:#eeeae0}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #786000;outline-offset:2px}form{max-width:440px}.row{display:flex;gap:8px;flex-wrap:wrap}.pane article{background:#f7f5ef;overflow-wrap:anywhere}.primary-order{outline:2px solid #e4c744}#notice{color:#8a2424}summary{cursor:pointer;font-weight:750} [hidden]{display:none!important}
+.counter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e6e2d9}
+.counter button{min-width:44px;max-width:44px;padding:8px}
+.counter b{min-width:28px;text-align:center}
+.checkline{display:flex;align-items:center;gap:10px;margin:12px 0}
+.checkline input{width:auto;min-height:auto}
+.total{font-weight:600;font-size:18px;margin:14px 0 8px}
+.qr{margin:12px 0}
+.qr svg{display:block;width:220px;height:220px;border:1px solid #e2ded4;border-radius:12px;background:#fff}
+</style>
+<style>
+body[data-space=admin]{background:#f3f0ea;font-size:15px;line-height:1.5}
+body[data-space=admin] main{max-width:1080px;padding:24px}
+body[data-space=admin] header{padding:0;background:transparent;border-radius:0;justify-content:flex-start;gap:18px}
+body[data-space=admin] h1{font-size:28px;letter-spacing:normal}
+body[data-space=admin] .pane{padding:0;background:transparent}
+body[data-space=admin] .admin-order-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:16px}
+body[data-space=admin] .pane article{margin:0;padding:24px;background:#fdfaf3;border-radius:20px}
+body[data-space=admin] details{margin-top:15px;padding:15px;background:#fdfaf3;border-radius:14px}
+.admin-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.admin-controls label{margin:0;font-weight:500}
+.admin-controls select,.admin-controls button{font:inherit;padding:9px 12px;border:1px solid #ded9d0;border-radius:12px;background:#fdfaf3}
+.admin-controls button{margin:0}
+</style></head>
+<body data-space=""><main>
+<header><strong>Чемодруг</strong><a href="/">Пассажирское приложение</a><a id="economicsLink" href="/admin/economics" hidden>Экономика</a><button class="secondary" id="logout" hidden>Выйти</button></header>
+<h1 id="title">Рабочий кабинет</h1><p id="identity" class="muted"></p><p id="notice" role="status"></p>
+<div class="row" id="oauthLogin" hidden></div>
+<form id="login" hidden>
+<label id="nameField" hidden>Имя<input name="name" autocomplete="name"></label>
+<label>Почта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+<label id="signupInvite" hidden>Код приглашения<input name="invite"></label>
+<div class="row"><button id="submit">Войти</button><button class="secondary" type="button" id="toggleSignup" hidden>Создать аккаунт</button></div>
+</form>
+<form id="join" hidden><label>Код приглашения носильщика<input name="invite" required></label><button>Подключить кабинет</button></form>
+<div class="admin-controls" id="adminControls" hidden><label>Показывать <select id="adminFilter"><option value="active">Активные</option><option value="all">Все</option><option value="new">Новые</option><option value="completed">Выполненные</option><option value="cancelled">Отменённые</option></select></label><button type="button" id="manualRefresh">Обновить</button></div>
+<section id="content"></section>
+</main><script src="/order-flow.js"></script><script type="module" src="/operations.js"></script></body></html>

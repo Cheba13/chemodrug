@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказы носильщика · Чемодруг</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f0ea;color:#211e19;font:16px/1.4 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{margin:16px 0 4px;font-size:34px;letter-spacing:-.05em}h2{font-size:20px;margin:0 0 8px}a{color:inherit}p{margin:7px 0}form,article{padding:18px;background:#fffdf8;border-radius:20px;margin:14px 0}label{display:block;font-weight:650}input,button{font:inherit;min-height:44px;border-radius:12px;padding:9px 13px}input{border:1px solid #ccc;width:100%;margin:6px 0 10px}button{background:#fce000;border:0;font-weight:700;cursor:pointer}article button{width:100%;margin-top:9px}.secondary{background:#ede9de}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.badge{padding:4px 8px;border-radius:8px;background:#ede9de;font-size:14px}.mine{border:2px solid #d9b900}.muted{color:#686052}[role=alert]{color:#a22323}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6c5600;outline-offset:3px}
+</style>
+<style>
+body{background:#f1f0ee}main{max-width:570px;padding:18px 16px 44px}header{background:#fff;border-radius:20px;padding:14px 16px}header b{display:flex;align-items:center;gap:9px}header b::before{content:"";display:inline-block;width:12px;height:15px;background:#fce000;border-radius:4px}header a{font-size:13px;color:#655f54}h1{margin-top:24px}form,article{background:#fff;border-radius:24px;box-shadow:0 2px 9px #221f1a0b}article h2{letter-spacing:-.025em}.mine{border:1px solid #ead992}.mine .badge{background:#fff2b1}.board-tools{justify-content:space-between;margin:18px 0}.board-tools label{font-size:14px;font-weight:500}@media(max-width:380px){header{align-items:flex-start;flex-direction:column}.board-tools{justify-content:flex-start}}
+</style>
+<link rel="stylesheet" href="/order-flow.css"><script src="/order-flow.js"></script></head>
+<body data-team-login="true"><main>
+<header><b>Чемодруг · носильщик</b><a href="/">На сайт</a></header>
+<h1>Заказы</h1>
+<p class="muted" id="worker">Кабинет команды · тестовые заказы</p>
+<p id="error" role="alert"></p>
+<form id="login"><label for="code">Код носильщика</label><input id="code" type="password" required autocomplete="current-password"><button>Войти</button></form>
+<section id="board" hidden>
+<div class="row board-tools"><label><input type="checkbox" id="showSkipped" style="width:auto;min-height:0;margin:0"> Показать пропущенные</label><button type="button" class="secondary" id="logout">Выйти</button></div>
+<p class="muted">Демонстрационные заявки. Приём настоящих заказов пока закрыт.</p><button type="button" class="secondary" id="refresh">Обновить</button><div id="orders"></div>
+</section>
+</main><script type="module" src="/admin/porter/app.js"></script></body></html>
